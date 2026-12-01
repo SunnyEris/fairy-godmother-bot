@@ -1,0 +1,46 @@
+name: Fairy Godmother welcome
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # about every 10 minutes (GitHub may run it a few minutes late)
+  workflow_dispatch:          # lets you run it by hand from the Actions tab
+    inputs:
+      dry_run:
+        description: "Only list who would be welcomed, without posting"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write   # used by the keep-alive step below
+
+concurrency:
+  group: welcome
+  cancel-in-progress: false
+
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Welcome new members
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: node welcome.mjs
+
+      # GitHub pauses scheduled workflows in repos with no activity for 60 days.
+      # Re-enabling the workflow once a week keeps the schedule alive.
+      - name: Keep the schedule alive
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Only on Mondays between 00:00 and 00:59 UTC (harmless if it runs a few times).
+          if [ "$(date -u +%u%H)" = "100" ]; then
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/welcome.yml/enable" || true
+          fi

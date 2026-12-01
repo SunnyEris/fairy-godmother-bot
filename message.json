@@ -1,0 +1,18 @@
+{
+  "greeting": "✨ {member} ✨",
+  "title": "Well, well… look who found their way to the castle!",
+  "lines": [
+    "Welcome, my dear! Every princess needs a little magic, and that's exactly why I'm here. Before the ball begins, let your Fairy Godmother point the way:",
+    "",
+    "📖 **Begin in {channel:start-here}**, everything you need for our night together.",
+    "🛡️ **Visit {channel:safety}**, it's *very* important, darling.",
+    "👑 **Choose a ready-made princess** or conjure your own with the Princess Maker, then present her in {channel:choose-your-princess}.",
+    "🏰 **Say hello in {channel:castle-hall}**, we don't bite… much. 🍬",
+    "",
+    "Now, chin up and crown on. Your adventure awaits! 🌟"
+  ],
+  "footer": "With a wave of my wand, your Fairy Godmother",
+  "color": "#e75480",
+  "thumbnail": "",
+  "image": ""
+}

@@ -1,0 +1,17 @@
+{
+  "servers": [
+    {
+      "name": "Perils and Princesses",
+      "guildId": "1577309328367558706",
+      "welcomeChannelId": "1577309613328695377",
+      "roleName": "👑 Princess",
+      "channels": {
+        "start-here": "1577312735052562566",
+        "safety": "1577312774017523832",
+        "choose-your-princess": "1577312826559561791",
+        "castle-hall": "1577309329780899954"
+      },
+      "skipUserIds": []
+    }
+  ]
+}
